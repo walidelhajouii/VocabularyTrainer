@@ -1,0 +1,189 @@
+/*
+ * Vocabulary Trainer styles.
+ * The colors (-bg, -primary, ...) are set by Theme.java on the root,
+ * so the same rules work for the Sunny and the Night theme.
+ */
+
+.root {
+    -fx-font-family: "System";
+    -fx-font-size: 14px;
+    -fx-background-color: -bg;
+    -fx-text-fill: -text;
+}
+
+.label { -fx-text-fill: -text; }
+
+/* ---------- Text styles ---------- */
+.h1 { -fx-font-size: 30px; -fx-font-weight: bold; }
+.h2 { -fx-font-size: 20px; -fx-font-weight: bold; }
+.h3 { -fx-font-size: 16px; -fx-font-weight: bold; }
+.subtext { -fx-text-fill: -subtext; }
+.muted { -fx-text-fill: -muted; }
+.small { -fx-font-size: 12px; }
+.big-number { -fx-font-size: 30px; -fx-font-weight: bold; }
+
+/* ---------- Cards ---------- */
+.card {
+    -fx-background-color: -card;
+    -fx-background-radius: 22;
+    -fx-border-color: -card-border;
+    -fx-border-radius: 22;
+    -fx-border-width: 1;
+    -fx-padding: 20;
+}
+
+.deck-card { -fx-cursor: hand; }
+.deck-card:hover {
+    -fx-border-color: -primary;
+    -fx-effect: dropshadow(gaussian, rgba(80,60,120,0.16), 18, 0.2, 0, 6);
+}
+
+.add-card {
+    -fx-background-color: transparent;
+    -fx-border-color: -input-border;
+    -fx-border-style: segments(8, 6);
+    -fx-border-width: 2;
+    -fx-border-radius: 22;
+    -fx-cursor: hand;
+}
+.add-card:hover { -fx-background-color: -primary-soft; -fx-border-color: -primary; }
+
+.tile { -fx-background-radius: 20; -fx-padding: 16 18 16 18; }
+
+.mode-card {
+    -fx-background-color: -card;
+    -fx-background-radius: 20;
+    -fx-border-color: -card-border;
+    -fx-border-radius: 20;
+    -fx-padding: 18;
+    -fx-cursor: hand;
+}
+.mode-card:hover {
+    -fx-background-color: -primary-soft;
+    -fx-border-color: -primary;
+}
+
+/* ---------- Buttons (styled Labels/Buttons as pills) ---------- */
+.pill {
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-padding: 9 18 9 18;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-background-insets: 0;
+}
+.pill-primary { -fx-background-color: -primary; -fx-text-fill: -on-primary; }
+.pill-primary:hover { -fx-background-color: -primary-hover; }
+.pill-secondary {
+    -fx-background-color: -card;
+    -fx-text-fill: -text;
+    -fx-border-color: -card-border;
+}
+.pill-secondary:hover { -fx-background-color: -primary-soft; -fx-border-color: -primary; }
+.pill-success { -fx-background-color: -success-soft; -fx-text-fill: -success; }
+.pill-success:hover { -fx-border-color: -success; }
+.pill-danger { -fx-background-color: -danger-soft; -fx-text-fill: -danger; }
+.pill-danger:hover { -fx-border-color: -danger; }
+.pill-big { -fx-font-size: 16px; -fx-padding: 13 26 13 26; }
+.pill-selected { -fx-background-color: -text; -fx-text-fill: -bg; -fx-border-color: transparent; }
+
+.link { -fx-text-fill: -primary; -fx-font-weight: bold; -fx-cursor: hand; }
+.link:hover { -fx-underline: true; }
+.link-danger { -fx-text-fill: -danger; -fx-font-weight: bold; -fx-cursor: hand; }
+.link-danger:hover { -fx-underline: true; }
+
+.chip {
+    -fx-background-radius: 999;
+    -fx-padding: 4 11 4 11;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Inputs ---------- */
+.text-field {
+    -fx-background-color: -input;
+    -fx-background-radius: 12;
+    -fx-border-color: -input-border;
+    -fx-border-radius: 12;
+    -fx-text-fill: -text;
+    -fx-prompt-text-fill: -muted;
+    -fx-padding: 9 12 9 12;
+    -fx-highlight-fill: -primary;
+    -fx-highlight-text-fill: -on-primary;
+}
+.text-field:focused { -fx-border-color: -primary; -fx-border-width: 2; -fx-padding: 8 11 8 11; }
+.answer-field { -fx-font-size: 20px; -fx-alignment: center; -fx-background-radius: 16; -fx-border-radius: 16; }
+
+/* ---------- Practice ---------- */
+.flashcard {
+    -fx-background-color: -card;
+    -fx-background-radius: 30;
+    -fx-border-radius: 30;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(80,60,120,0.16), 26, 0.2, 0, 10);
+}
+.term { -fx-font-size: 40px; -fx-font-weight: bold; }
+.example { -fx-font-size: 15px; -fx-font-style: italic; -fx-text-fill: -subtext; }
+
+.choice {
+    -fx-background-color: -card;
+    -fx-background-radius: 18;
+    -fx-border-color: -card-border;
+    -fx-border-radius: 18;
+    -fx-border-width: 2;
+    -fx-padding: 16 20 16 20;
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -text;
+    -fx-cursor: hand;
+}
+.choice:hover { -fx-border-color: -primary; -fx-background-color: -primary-soft; }
+.choice-correct { -fx-background-color: -success-soft; -fx-border-color: -success; -fx-text-fill: -success; }
+.choice-wrong { -fx-background-color: -danger-soft; -fx-border-color: -danger; -fx-text-fill: -danger; }
+
+.feedback {
+    -fx-background-radius: 14;
+    -fx-padding: 10 18 10 18;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+.feedback-correct { -fx-background-color: -success-soft; -fx-text-fill: -success; }
+.feedback-almost { -fx-background-color: -warn-soft; -fx-text-fill: -warn; }
+.feedback-wrong { -fx-background-color: -danger-soft; -fx-text-fill: -danger; }
+
+.track { -fx-background-color: -primary-soft; -fx-background-radius: 999; }
+.track-fill { -fx-background-color: -primary; -fx-background-radius: 999; }
+
+/* ---------- Word list ---------- */
+.word-row {
+    -fx-background-color: -input;
+    -fx-background-radius: 14;
+    -fx-padding: 10 14 10 14;
+}
+.word-row:hover { -fx-background-color: -primary-soft; }
+
+/* ---------- Overlays ---------- */
+.dim { -fx-background-color: -dim; }
+.modal {
+    -fx-background-color: -card;
+    -fx-background-radius: 24;
+    -fx-padding: 26;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 30, 0.2, 0, 10);
+}
+.toast {
+    -fx-background-color: -text;
+    -fx-text-fill: -bg;
+    -fx-background-radius: 999;
+    -fx-padding: 11 22 11 22;
+    -fx-font-weight: bold;
+}
+.toast-success { -fx-background-color: -success; -fx-text-fill: -card; }
+.toast-error { -fx-background-color: -danger; -fx-text-fill: -card; }
+
+/* ---------- Scroll panes ---------- */
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: transparent; -fx-background: transparent; }
+.scroll-pane { -fx-padding: 0; }
+.scroll-bar:vertical, .scroll-bar:horizontal { -fx-background-color: transparent; }
+.scroll-bar .thumb { -fx-background-color: -muted; -fx-background-radius: 999; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button { -fx-padding: 0; -fx-pref-height: 0; -fx-pref-width: 0; }
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow { -fx-shape: " "; -fx-padding: 0; }
