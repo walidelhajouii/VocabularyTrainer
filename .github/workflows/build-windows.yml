@@ -1,0 +1,41 @@
+# Builds the Windows app on GitHub's own Windows machines.
+# - Every push: download the zip from the run's "Artifacts" section (Actions tab).
+# - Push a tag like v1.0.0: the zip is also attached to a GitHub Release.
+name: Build Windows app
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+
+      - name: Build, test and package
+        shell: cmd
+        run: build-windows.bat nopause
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: VocabularyTrainer-windows
+          path: dist/VocabularyTrainer-windows.zip
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/VocabularyTrainer-windows.zip
